@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Category | GlowNest</title><script src="https://cdn.tailwindcss.com"></script><link rel="stylesheet" href="/css/styles.css"></head>
+<body><div id="siteHeader"></div>
+<main class="max-w-7xl mx-auto px-6 py-14"><div class="text-center"><p class="eyebrow">Curated for your routine</p><h1 id="heading" class="serif text-5xl mt-3">Category</h1><p class="text-sm text-[#77736d] mt-4">Explore the collection.</p></div><div id="products" class="grid grid-cols-2 lg:grid-cols-4 gap-5 md:gap-8 mt-12"></div></main><div id="siteFooter"></div><script src="/js/app.js"></script><script>document.getElementById("siteHeader").innerHTML=header();document.getElementById("siteFooter").innerHTML=footer();</script>
+<script>
+(async()=>{const name=new URLSearchParams(location.search).get("name")||"Skin Care";document.getElementById("heading").textContent=name;try{const ps=await fetchProducts("?category="+encodeURIComponent(name));document.getElementById("products").innerHTML=ps.map(productCard).join("")||"<p>No products in this category yet.</p>";}catch(e){document.getElementById("products").innerHTML="<p>Could not load products.</p>";}})();
+</script></body></html>
